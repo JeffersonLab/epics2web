@@ -53,7 +53,7 @@ project is, its settings, and how to set it up.
   - Known CAJ bug: after a circuit becomes unresponsive and recovers, each update arrives twice
     (#48).
 
-<!-- BEGIN coding-agents shared rules 7.0.0 (generated: edit in acc/iac/docs/coding-agents) -->
+<!-- BEGIN coding-agents shared rules 8.0.0 (generated: edit in acc/iac/docs/coding-agents) -->
 
 ## Shared rules
 
@@ -101,6 +101,13 @@ the pull request's required checks.
 - Imperative summary line, then a body explaining what changed and why. Name the issue the
   change is for: `Fixes #<issue>`, or `Part of #<issue>` if some of it stays open; work you were
   asked to do needs no issue.
+- A closing verb (such as fix, close, resolve or implement, in any form) before an issue
+  reference closes that issue when the merge request merges or the commit reaches the default
+  branch, wherever it appears in a commit message or a merge request's description. Name the
+  issues a change closes only on their own `Fixes #<issue>` line, and mention any other without
+  such a verb before it: `the race in #6`, not `would fix #6`. After a merge, check that only the
+  intended issues closed, and reopen any other, saying why. An agent VM's commit hook and `glab`
+  wrapper warn about a closing verb elsewhere.
 - Trailers come last, in one paragraph with no blank line among them, since git reads trailers
   only from the last paragraph: the release trailers this file asks for, if any (such as
   `Changelog:`), then attribution. Every agent-written commit, including follow-ups and a
@@ -135,6 +142,11 @@ the pull request's required checks.
   that vendor, agent and model are not credited yet; routine edits need none. Keep all
   attribution at the end, and in a release merge request under its own heading after "Release
   notes".
+- Start every comment you post on an issue or merge request, replies and review threads
+  included, with a role line: your role in the session (planner, builder, reviewer, or the one
+  the person gave you) in bold, then the vendor, agent and model as in the `Prepared-by` footer,
+  such as `**Builder** · OpenAI Codex:GPT-6`. Every session on a project posts as the same bot,
+  so this line is what tells them apart.
 - After pushing, wait for your last commit's pipeline to finish before reporting the merge
   request ready: read a failed job's log and fix the cause, never skip or weaken a check, and
   report how it ended with its link, saying if it failed for a reason outside your change. On
@@ -157,8 +169,21 @@ the pull request's required checks.
   an estimate, and `priority::` left to the person.
 - When asked to plan work for other agents: check claims before filing, list the draft issues
   before filing them, make each self-contained with "Done when" and what not to do, say which can
-  start now and which are blocked or share files, and ask before filing anything
-  security-sensitive (file it confidential).
+  start now and which are blocked or share files.
+
+### Security fixes
+
+- Tell the person about a suspected vulnerability in the session, and keep how to attack it out
+  of anything people outside the project can read (issues, merge requests, commit messages,
+  comments) until they say the fix is deployed. Record it where this file's project rules say,
+  or ask. A missing defense anyone can see from outside, or a dependency's published advisory,
+  is ordinary work.
+- When asked to fix one in a public repository, make and verify the fix in your worktree and
+  stop: the request does not authorize pushing. Push when the person says they are ready to
+  release and deploy it.
+- Until it is deployed, the commit message, merge request and changelog entry say what the code
+  does now, not what the flaw allowed: use the ordinary changelog type, and cite the private
+  record by number only. Add the details to the release notes afterwards, when asked.
 
 ### Review
 
