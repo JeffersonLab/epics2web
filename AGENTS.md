@@ -217,5 +217,6 @@ the pull request's required checks.
 - Release notes: pull request description, including any upgrade steps for the maintainer to
   add to the release. Use [Semantic Versioning](https://semver.org/); an authorized release
   pull request changes only `VERSION` and uses `vX.Y.Z` as its commit message.
-- Queue: GitHub organization project; list opened pull requests and issues when reporting, for
-  the person to add to the period's project.
+- Queue: the period's GitHub organization project. A scheduled job adds issues labeled
+  `source::ai`, and pull requests with that label and no linked issue. Label what you open;
+  don't ask the person to add it.
